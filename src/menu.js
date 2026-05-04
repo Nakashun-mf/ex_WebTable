@@ -87,7 +87,7 @@ export function showMenu(clientX, clientY, table, row, th = null, cell = null) {
     },
     {
       icon: ICONS.copy,
-      label: 'コピー',
+      label: 'セルをコピー',
       onClick: () => { copyText(cleanCell(cell), 'セルの内容をコピーしました ✓'); hideMenu(); },
       disabled: cell === null,
     },
