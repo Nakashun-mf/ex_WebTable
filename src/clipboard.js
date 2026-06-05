@@ -13,6 +13,11 @@ export function copyText(text, successMsg = 'コピーしました ✓') {
   }
 }
 
+export function copyTableAsTSV(table) {
+  const rows = [...table.querySelectorAll('tbody tr')];
+  copyRowsAsTSV(rows, true, table);
+}
+
 export function copyRowsAsTSV(rows, includeHeader, table) {
   const visibleRows = rows.filter(r => !r.hidden);
   if (!visibleRows.length) { notify('コピーする行がありません。'); return; }

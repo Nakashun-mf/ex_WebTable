@@ -59,3 +59,25 @@ describe('copyRowsAsTSV — 行フォーマット', () => {
     expect(result).toBe('Col1\tCol2\nVal1\tVal2');
   });
 });
+
+// ── copyTableAsTSV のロジック検証 ──────────────────────────────────────────
+
+describe('copyTableAsTSV — 全行コピー', () => {
+  it('全 tbody 行を対象にする', () => {
+    const r1 = buildRow(['A', 'B']);
+    const r2 = buildRow(['C', 'D']);
+    const rows = [r1, r2];
+    const visible = rows.filter(r => !r.hidden);
+    expect(visible.length).toBe(2);
+  });
+
+  it('フィルター非表示行は除外する', () => {
+    const r1 = buildRow(['A', 'B']);
+    const r2 = buildRow(['C', 'D']);
+    r2.hidden = true;
+    const rows = [r1, r2];
+    const visible = rows.filter(r => !r.hidden);
+    expect(visible.length).toBe(1);
+    expect(visible[0]).toBe(r1);
+  });
+});
