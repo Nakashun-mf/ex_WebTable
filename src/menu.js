@@ -17,7 +17,7 @@ import { transformToRich } from './rich.js';
 import { transformToTree, expandAll, collapseAll, expandToLevel } from './tree.js';
 import { clearSelection } from './interaction.js';
 import { resetTable } from './reset.js';
-import { copyRowsAsTSV, copyText } from './clipboard.js';
+import { copyRowsAsTSV, copyTableAsTSV, copyText } from './clipboard.js';
 
 // ── Close menu on outside click / Escape / scroll ─────────────────────────
 document.addEventListener('click', e => {
@@ -103,6 +103,9 @@ export function showMenu(clientX, clientY, table, row, th = null, cell = null) {
   if (selectedText) {
     menu.appendChild(makeMenuItem('選択したテキストをコピー', () => { copyText(selectedText); hideMenu(); }));
   }
+  menu.appendChild(makeMenuItem('テーブル全体をコピー（表示中のみ）', () => {
+    copyTableAsTSV(table); hideMenu();
+  }));
   menu.appendChild(makeMenuItem('ヘッダーと選択した行をコピー', () => {
     copyRowsAsTSV([...targets], true, table); hideMenu();
   }, !hasTargets));
