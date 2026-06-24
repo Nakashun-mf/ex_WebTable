@@ -32,6 +32,17 @@ export function setupTableInteraction(table) {
 
   ensureCtrlCHandler();
 
+  // Suppress text selection during row click/drag
+  table.addEventListener('mousedown', e => {
+    if (!isTransformed(table)) return;
+    if (!e.target.closest('tbody tr')) return;
+    const prev = document.body.style.userSelect;
+    document.body.style.userSelect = 'none';
+    document.addEventListener('mouseup', () => {
+      document.body.style.userSelect = prev;
+    }, { once: true });
+  });
+
   // Click → row selection (single / Shift-range / Ctrl-toggle)
   table.addEventListener('click', e => {
     if (!isTransformed(table)) return;
