@@ -3,6 +3,8 @@
 All notable changes to WebTable Enhancer are documented here.
 
 ## [Unreleased]
+### Added
+- リリース時（タグpush）に Chrome Web Store への自動アップロード・公開を追加（`CHROME_EXTENSION_ID` 等のsecrets設定時のみ有効。未設定時は従来どおりGitHub Release作成まで）
 
 ## [1.1.6] - 2026-04-19
 ### Fixed

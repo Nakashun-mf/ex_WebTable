@@ -110,6 +110,27 @@ npm run lint    # ESLint でコードチェック
 
 ソースコードは `src/` 以下に機能別モジュールとして分割されています。詳細は [docs/DESIGN.md](docs/DESIGN.md) を参照してください。
 
+## リリース / Chrome Web Store 自動公開
+
+`main` にマージされると `auto-tag.yml` がセマンティックバージョニングでタグを自動作成し、GitHub Release にZIPを添付します。以下の repository secrets を設定すると、そのタイミングで Chrome Web Store への公開まで自動実行されます（未設定の場合は従来どおりGitHub Release作成までで、公開は手動になります）。
+
+| Secret | 内容 |
+|--------|------|
+| `CHROME_EXTENSION_ID` | Chrome Web Store Developer Dashboard の拡張機能ID |
+| `CHROME_CLIENT_ID` | Google Cloud Console で発行したOAuthクライアントID |
+| `CHROME_CLIENT_SECRET` | 上記OAuthクライアントのシークレット |
+| `CHROME_REFRESH_TOKEN` | 上記クライアントで取得したリフレッシュトークン |
+
+### 取得手順
+
+1. [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/) で対象拡張機能を一度手動公開し、URLから拡張機能ID（32文字の英字）を控える
+2. [Google Cloud Console](https://console.cloud.google.com/) でプロジェクトを作成し、「Chrome Web Store API」を有効化
+3. 「APIとサービス」→「認証情報」から OAuth クライアントID（種類: デスクトップアプリ）を作成し、クライアントID・シークレットを控える
+4. [chrome-webstore-upload-cli の手順](https://github.com/fregante/chrome-webstore-upload-keys) 等を参考に、上記クライアントID/シークレットでOAuth同意画面を経由してリフレッシュトークンを取得
+5. 取得した4つの値をリポジトリの `Settings` → `Secrets and variables` → `Actions` に上記の名前で登録
+
+登録後は、タグpush（`auto-tag.yml` によるバージョン自動アップ、または `v*.*.*` タグの直接push）のたびに Chrome Web Store への公開まで自動実行されます。
+
 ## ライセンス
 
 MIT
